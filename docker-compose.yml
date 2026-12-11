@@ -1,0 +1,95 @@
+# Local environment that mirrors the planned AWS layout:
+#   postgres  -> RDS          mailpit   -> SES (catches all mail, UI on :8025)
+#   api       -> ECS Fargate  web       -> S3 + CloudFront (static export served by nginx)
+#   migrate   -> one-off ECS task before each deploy
+#   reminders -> Lambda on an EventBridge schedule (run on demand: `make reminders`)
+name: subtracker
+
+x-db-env: &db-env
+  DATABASE_URL: postgresql://subtracker:subtracker@postgres:5432/subtracker
+  DEMO_USER_EMAIL: demo@subtracker.local
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: subtracker
+      POSTGRES_PASSWORD: subtracker
+      POSTGRES_DB: subtracker
+    ports:
+      - '${POSTGRES_HOST_PORT:-55432}:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U subtracker -d subtracker']
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  mailpit:
+    image: axllent/mailpit:v1
+    ports:
+      - '1025:1025' # SMTP
+      - '8025:8025' # web UI
+
+  migrate:
+    build:
+      context: .
+      target: migrate
+    environment:
+      <<: *db-env
+      SEED_DEMO_DATA: 'true'
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    build:
+      context: .
+      target: api
+    environment:
+      <<: *db-env
+      PORT: '3001'
+      WEB_ORIGIN: http://localhost:3000
+    ports:
+      - '3001:3001'
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:3001/health']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  web:
+    build:
+      context: .
+      target: web
+      args:
+        # Baked in at build time: the browser calls the API through the host port.
+        NEXT_PUBLIC_API_URL: http://localhost:3001
+    ports:
+      - '3000:8080'
+    depends_on:
+      api:
+        condition: service_healthy
+
+  reminders:
+    build:
+      context: .
+      target: reminders
+    profiles: ['jobs']
+    environment:
+      <<: *db-env
+      SMTP_HOST: mailpit
+      SMTP_PORT: '1025'
+      MAIL_FROM: Subscription Tracker <reminders@subtracker.local>
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      mailpit:
+        condition: service_started
+
+volumes:
+  pgdata:

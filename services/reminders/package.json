@@ -1,0 +1,24 @@
+{
+  "name": "@subtracker/reminders",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Daily job: email users before their subscriptions renew. Lambda-shaped, runs locally via local.ts.",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsc -p tsconfig.build.json --watch --preserveWatchOutput",
+    "start": "node --env-file-if-exists=../../.env dist/local.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@subtracker/billing-core": "workspace:*",
+    "@subtracker/db": "workspace:*",
+    "nodemailer": "^10.6.6"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

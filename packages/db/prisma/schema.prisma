@@ -1,0 +1,67 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String         @id @default(uuid()) @db.Uuid
+  email         String         @unique
+  /// IANA timezone used to decide which calendar day "today" is for this user.
+  timeZone      String         @default("UTC") @map("time_zone")
+  createdAt     DateTime       @default(now()) @map("created_at")
+  subscriptions Subscription[]
+
+  @@map("users")
+}
+
+enum CycleUnit {
+  day
+  week
+  month
+  year
+
+  @@map("cycle_unit")
+}
+
+/// Only the anchor date is stored. Renewal dates are always derived from it with
+/// @subtracker/billing-core, so there is no "next renewal" column to keep in sync.
+model Subscription {
+  id               String        @id @default(uuid()) @db.Uuid
+  userId           String        @map("user_id") @db.Uuid
+  name             String
+  /// Price per cycle in minor units (cents).
+  amountCents      Int           @map("amount_cents")
+  currency         String        @db.Char(3)
+  cycleUnit        CycleUnit     @map("cycle_unit")
+  cycleInterval    Int           @default(1) @map("cycle_interval")
+  /// First billing date; every renewal is computed from it.
+  startDate        DateTime      @map("start_date") @db.Date
+  remindDaysBefore Int           @default(3) @map("remind_days_before")
+  active           Boolean       @default(true)
+  createdAt        DateTime      @default(now()) @map("created_at")
+  updatedAt        DateTime      @updatedAt @map("updated_at")
+  user             User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reminders        ReminderLog[]
+
+  @@index([userId])
+  @@map("subscriptions")
+}
+
+/// One row per reminder sent. The unique key makes the reminder job idempotent:
+/// re-running it, or running it twice in a day, never sends a duplicate email.
+model ReminderLog {
+  id             String       @id @default(uuid()) @db.Uuid
+  subscriptionId String       @map("subscription_id") @db.Uuid
+  renewalDate    DateTime     @map("renewal_date") @db.Date
+  sentAt         DateTime     @default(now()) @map("sent_at")
+  subscription   Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+
+  @@unique([subscriptionId, renewalDate])
+  @@map("reminder_logs")
+}

@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": [],
+    "lib": ["es2023", "es2023.intl"],
+    "noEmit": true
+  },
+  "include": ["src"]
+}
