@@ -1,12 +1,28 @@
+/* Palette "Green emeralda - Subscription tracker
+   Light mode by default. Dark mode with [data-theme="dark"]
+   or automatically depending the system, unless you use data-theme="light". */
+
 :root {
-  --bg: #f7f7f5;
-  --fg: #1d1d1b;
-  --muted: #6b6b66;
-  --line: #e2e2dd;
-  --accent: #2f5bd3;
-  --warn-bg: #fff4dc;
-  --error: #b42318;
-  color-scheme: light dark;
+  --bg: #f6f8f7;
+  --surface: #ffffff;
+  --text: #10231c;
+  --text-muted: #5b6f67;
+  --border: #dde6e1;
+
+  --primary: #047857;
+  --primary-hover: #065f46;
+  --primary-soft: #d1fae5;
+  --on-primary: #ffffff;
+
+  --accent: #0284c7;
+
+  --success: #047857;
+  --warning: #b45309;
+  --warning-bg: #fef3c7;
+  --danger: #e11d48;
+
+  --radius: 8px;
+  color-scheme: light;
   font-family:
     system-ui,
     -apple-system,
@@ -14,15 +30,49 @@
     sans-serif;
 }
 
+:root[data-theme='dark'] {
+  --bg: #0a1512;
+  --surface: #12211c;
+  --text: #e6f2ec;
+  --text-muted: #8fa89d;
+  --border: #1f3329;
+
+  --primary: #34d399;
+  --primary-hover: #6ee7b7;
+  --primary-soft: #12392c;
+  --on-primary: #0a1512;
+
+  --accent: #38bdf8;
+
+  --success: #34d399;
+  --warning: #fbbf24;
+  --warning-bg: #3a2e12;
+  --danger: #fb7185;
+
+  color-scheme: dark;
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #161615;
-    --fg: #ececea;
-    --muted: #9b9b96;
-    --line: #2f2f2c;
-    --accent: #7c9cf5;
-    --warn-bg: #3a3020;
-    --error: #f97066;
+  :root:not([data-theme='light']) {
+    --bg: #0a1512;
+    --surface: #12211c;
+    --text: #e6f2ec;
+    --text-muted: #8fa89d;
+    --border: #1f3329;
+
+    --primary: #34d399;
+    --primary-hover: #6ee7b7;
+    --primary-soft: #12392c;
+    --on-primary: #0a1512;
+
+    --accent: #38bdf8;
+
+    --success: #34d399;
+    --warning: #fbbf24;
+    --warning-bg: #3a2e12;
+    --danger: #fb7185;
+
+    color-scheme: dark;
   }
 }
 
@@ -33,7 +83,7 @@
 body {
   margin: 0;
   background: var(--bg);
-  color: var(--fg);
+  color: var(--text);
 }
 
 main {
@@ -44,6 +94,7 @@ main {
 
 header h1 {
   margin: 0;
+  color: var(--primary);
 }
 
 h2 {
@@ -52,13 +103,14 @@ h2 {
 }
 
 .muted {
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .error {
-  color: var(--error);
+  color: var(--danger);
+  background: var(--surface);
   border: 1px solid currentColor;
-  border-radius: 6px;
+  border-radius: var(--radius);
   padding: 0.5rem 0.75rem;
 }
 
@@ -75,33 +127,50 @@ h2 {
   grid-template-columns: 1fr auto auto;
   gap: 1rem;
   padding: 0.6rem 0.8rem;
-  border: 1px solid var(--line);
-  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
 }
 
+/* Inside the reminder window. */
 .upcoming li.soon {
-  background: var(--warn-bg);
+  background: var(--warning-bg);
+  border-color: transparent;
+}
+
+.upcoming li.soon .muted {
+  color: var(--warning);
+  font-weight: 500;
 }
 
 table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
 }
 
 th,
 td {
   text-align: left;
-  padding: 0.5rem;
-  border-bottom: 1px solid var(--line);
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
 }
 
 th {
   font-weight: 500;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 tr.inactive td {
-  color: var(--muted);
+  color: var(--text-muted);
   text-decoration: line-through;
 }
 
@@ -116,7 +185,7 @@ tr.inactive td {
   display: grid;
   gap: 0.25rem;
   font-size: 0.85rem;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .row {
@@ -134,30 +203,46 @@ select,
 button {
   font: inherit;
   padding: 0.4rem 0.5rem;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
   color: inherit;
 }
 
 input[type='checkbox'] {
   padding: 0;
+  accent-color: var(--primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 button {
   cursor: pointer;
-  background: var(--accent);
-  border-color: var(--accent);
-  color: white;
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+button:hover:not(:disabled) {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
 }
 
 button:disabled {
   opacity: 0.6;
 }
 
-button.link {
+button.link,
+button.link:hover:not(:disabled) {
   background: none;
   border: none;
-  color: var(--error);
+  color: var(--danger);
   padding: 0;
+}
+
+button.link:hover {
+  text-decoration: underline;
 }
