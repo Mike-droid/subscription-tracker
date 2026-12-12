@@ -8,6 +8,7 @@ import {
   type CycleUnit,
 } from '@subtracker/billing-core';
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { ThemeToggle } from '@/components/theme-toggle';
 import { api, type Subscription, type Summary } from '@/lib/api';
 
 const UPCOMING_DAYS = 30;
@@ -62,13 +63,16 @@ export default function HomePage() {
 
   return (
     <main>
-      <header>
-        <h1>Subscription Tracker</h1>
-        <p className="muted">
-          {totals.length === 0
-            ? 'No active subscriptions'
-            : totals.map(([cur, cents]) => formatMoney(cents, cur)).join(' + ') + ' / month'}
-        </p>
+      <header className="page-header">
+        <div>
+          <h1>Subscription Tracker</h1>
+          <p className="muted">
+            {totals.length === 0
+              ? 'No active subscriptions'
+              : totals.map(([cur, cents]) => formatMoney(cents, cur)).join(' + ') + ' / month'}
+          </p>
+        </div>
+        <ThemeToggle />
       </header>
 
       {error && (
