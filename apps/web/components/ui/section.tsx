@@ -1,5 +1,4 @@
 import { useId, type ReactNode } from 'react';
-import styles from './section.module.css';
 
 export interface SectionProps {
   title: ReactNode;
@@ -10,8 +9,8 @@ export interface SectionProps {
 export function Section({ title, children }: SectionProps) {
   const headingId = useId();
   return (
-    <section aria-labelledby={headingId} className={styles.section}>
-      <h2 id={headingId} className={styles.title}>
+    <section aria-labelledby={headingId} className="mt-9">
+      <h2 id={headingId} className="mb-3 text-lg font-semibold">
         {title}
       </h2>
       {children}

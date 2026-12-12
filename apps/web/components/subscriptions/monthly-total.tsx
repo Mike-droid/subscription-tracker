@@ -1,5 +1,4 @@
 import { monthlyTotalsLabel } from '@/lib/format';
-import styles from './monthly-total.module.css';
 
 export interface MonthlyTotalProps {
   /** Average monthly cost per currency, in minor units. */
@@ -7,5 +6,5 @@ export interface MonthlyTotalProps {
 }
 
 export function MonthlyTotal({ totals }: MonthlyTotalProps) {
-  return <p className={styles.total}>{monthlyTotalsLabel(totals)}</p>;
+  return <p className="mt-1 text-text-muted">{monthlyTotalsLabel(totals)}</p>;
 }

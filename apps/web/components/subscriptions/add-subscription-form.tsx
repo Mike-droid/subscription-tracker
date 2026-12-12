@@ -8,7 +8,6 @@ import { Field, FieldRow, Input, Select } from '@/components/ui/field';
 import type { NewSubscription } from '@/lib/api';
 import { errorMessage } from '@/lib/errors';
 import { FIELDS, parseSubscriptionForm } from '@/lib/subscription-form';
-import styles from './add-subscription-form.module.css';
 
 export interface AddSubscriptionFormProps {
   /** Should reject with a readable message when saving fails; the form shows it. */
@@ -39,7 +38,7 @@ export function AddSubscriptionForm({ onSubmit, defaultStartDate = '' }: AddSubs
   return (
     <form onSubmit={handleSubmit}>
       {error && <Alert>{error}</Alert>}
-      <div className={styles.grid}>
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(170px,1fr))] items-end gap-3">
         <Field label="Name">
           <Input name={FIELDS.name} required maxLength={100} />
         </Field>

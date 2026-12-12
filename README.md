@@ -23,7 +23,7 @@ S3/CloudFront, SES) without changing application code.
 
 | Layer    | Tech                                                                       |
 | -------- | -------------------------------------------------------------------------- |
-| Frontend | Next.js 16 (static export), React 19                                       |
+| Frontend | Next.js 16 (static export), React 19, Tailwind CSS 4                       |
 | API      | NestJS 12, class-validator                                                 |
 | Data     | PostgreSQL 18, Prisma 7                                                    |
 | Jobs     | Node 24 (Lambda-shaped handler), Nodemailer → Mailpit                      |

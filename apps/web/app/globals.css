@@ -1,3 +1,5 @@
+@import 'tailwindcss';
+
 /* Palette "Green emeralda - Subscription tracker
    Light mode by default. Dark mode with [data-theme="dark"]
    or automatically depending the system, unless you use data-theme="light". */
@@ -23,11 +25,6 @@
 
   --radius: 8px;
   color-scheme: light;
-  font-family:
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    sans-serif;
 }
 
 :root[data-theme='dark'] {
@@ -76,21 +73,44 @@
   }
 }
 
-/* Base styles only. Component styles live next to each component in *.module.css. */
+/* Your palette as Tailwind colors: bg-surface, text-text-muted, border-border, bg-primary...
+   `inline` makes utilities reference the variables above, so they switch with the theme
+   automatically: no `dark:` classes needed anywhere. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary: var(--on-primary);
+
+  --color-accent: var(--accent);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-danger: var(--danger);
+
+  /* rounded-card */
+  --radius-card: var(--radius);
 }
 
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
+@theme {
+  --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+@layer base {
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
 }

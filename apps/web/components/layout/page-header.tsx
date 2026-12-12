@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import styles from './page-header.module.css';
 
 export interface PageHeaderProps {
   title: string;
@@ -9,9 +8,9 @@ export interface PageHeaderProps {
 
 export function PageHeader({ title, actions }: PageHeaderProps) {
   return (
-    <header className={styles.header}>
-      <h1 className={styles.title}>{title}</h1>
-      {actions && <div className={styles.actions}>{actions}</div>}
+    <header className="flex items-center justify-between gap-4">
+      <h1 className="text-3xl font-bold text-primary">{title}</h1>
+      {actions && <div className="flex gap-2">{actions}</div>}
     </header>
   );
 }

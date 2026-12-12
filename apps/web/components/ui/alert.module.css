@@ -1,8 +1,0 @@
-.alert {
-  margin: 1rem 0;
-  padding: 0.5rem 0.75rem;
-  color: var(--danger);
-  background: var(--surface);
-  border: 1px solid currentColor;
-  border-radius: var(--radius);
-}

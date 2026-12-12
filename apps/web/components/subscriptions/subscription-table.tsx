@@ -1,7 +1,9 @@
 import { MutedText } from '@/components/ui/muted-text';
 import type { Subscription } from '@/lib/api';
-import { SubscriptionRow, type SubscriptionRowProps } from './subscription-row';
-import styles from './subscription-table.module.css';
+import { cn } from '@/lib/cn';
+import { CELL, SubscriptionRow, type SubscriptionRowProps } from './subscription-row';
+
+const HEADER_CELL = cn(CELL, 'font-medium text-text-muted');
 
 export interface SubscriptionTableProps extends Pick<
   SubscriptionRowProps,
@@ -15,16 +17,26 @@ export function SubscriptionTable({ subscriptions, ...handlers }: SubscriptionTa
     return <MutedText>No subscriptions yet. Add your first one below.</MutedText>;
   }
   return (
-    <table className={styles.table}>
+    <table className="w-full border-separate border-spacing-0 overflow-hidden rounded-card border border-border bg-surface">
       <thead>
         <tr>
-          <th scope="col">Name</th>
-          <th scope="col">Price</th>
-          <th scope="col">Per month</th>
-          <th scope="col">Next renewal</th>
-          <th scope="col">Active</th>
-          <th scope="col">
-            <span className={styles.visuallyHidden}>Actions</span>
+          <th scope="col" className={HEADER_CELL}>
+            Name
+          </th>
+          <th scope="col" className={HEADER_CELL}>
+            Price
+          </th>
+          <th scope="col" className={HEADER_CELL}>
+            Per month
+          </th>
+          <th scope="col" className={HEADER_CELL}>
+            Next renewal
+          </th>
+          <th scope="col" className={HEADER_CELL}>
+            Active
+          </th>
+          <th scope="col" className={HEADER_CELL}>
+            <span className="sr-only">Actions</span>
           </th>
         </tr>
       </thead>
