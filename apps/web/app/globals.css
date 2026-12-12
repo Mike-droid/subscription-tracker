@@ -21,7 +21,7 @@
   --success: #047857;
   --warning: #b45309;
   --warning-bg: #fef3c7;
-  --danger: #e11d48;
+  --danger: #d21a43; /* darkened from #e11d48 for WCAG AA on --bg (4.96:1) */
 
   --radius: 8px;
   color-scheme: light;

@@ -2,7 +2,7 @@ PNPM ?= pnpm
 export COREPACK_ENABLE_DOWNLOAD_PROMPT := 0
 
 .DEFAULT_GOAL := help
-.PHONY: help install up down reset logs dev deps migration reminders check build
+.PHONY: help install up down reset logs dev deps migration reminders storybook check build
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-12s %s\n", $$1, $$2}'
@@ -37,6 +37,10 @@ deps: ## Start only Postgres and Mailpit, then apply migrations and seed
 dev: deps ## Run api and web with hot reload on the host
 	$(PNPM) --filter @subtracker/api --filter @subtracker/web --filter "./packages/**" --parallel dev
 
+storybook: ## Component workshop at http://localhost:6006 (no API or database needed)
+	$(PNPM) --filter "./packages/**" build
+	$(PNPM) --filter @subtracker/web storybook
+
 migration: ## Create a migration after editing schema.prisma: make migration name=add_x
 	$(PNPM) --filter @subtracker/db exec prisma migrate dev --name $(name)
 
@@ -44,8 +48,9 @@ migration: ## Create a migration after editing schema.prisma: make migration nam
 build: ## Build every package
 	$(PNPM) build
 
-check: build ## Lint, format check, typecheck and test (what CI runs)
+check: build ## Lint, format check, typecheck, test and build Storybook (what CI runs)
 	$(PNPM) lint
 	$(PNPM) format:check
 	$(PNPM) typecheck
 	$(PNPM) test
+	$(PNPM) --filter @subtracker/web build-storybook --quiet

@@ -27,7 +27,7 @@ S3/CloudFront, SES) without changing application code.
 | API      | NestJS 12, class-validator                                                 |
 | Data     | PostgreSQL 18, Prisma 7                                                    |
 | Jobs     | Node 24 (Lambda-shaped handler), Nodemailer → Mailpit                      |
-| Tooling  | pnpm workspaces, TypeScript 6, Vitest, fast-check, ESLint                  |
+| Tooling  | pnpm workspaces, TypeScript 6, Vitest, fast-check, ESLint, Storybook 11    |
 | Infra    | Docker Compose, GitHub Actions; Terraform + AWS [planned](infra/README.md) |
 
 ## Quick start
@@ -54,6 +54,22 @@ make down      # stop (make reset also wipes the database)
 make dev       # Postgres + Mailpit in Docker; api and web on the host with watch mode
 make check     # lint, format, typecheck, test (same as CI)
 ```
+
+### Components (Storybook)
+
+```bash
+make storybook # http://localhost:6006
+```
+
+Every UI component has stories next to it (`*.stories.tsx`), with autodocs, an accessibility
+panel and a light/dark toolbar switch. Interactive stories include `play` functions that click
+and type like a user and assert on the result (Interactions panel). No API or database needed.
+
+`pnpm test` also runs every story as a test in headless Chromium
+([Storybook Vitest addon](https://storybook.js.org/docs/writing-tests/integrations/vitest-addon)):
+each must render, pass its `play` function and pass axe accessibility checks, in both the
+light and dark theme. First run needs
+the browser: `pnpm --filter @subtracker/web exec playwright install chromium`.
 
 Postgres is published on host port `55432` to avoid clashing with a local install; override
 with `POSTGRES_HOST_PORT`.

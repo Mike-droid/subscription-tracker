@@ -4,3 +4,4 @@ pnpm-lock.yaml
 **/out
 **/generated
 **/migrations
+**/storybook-static

@@ -307,3 +307,7 @@ $RECYCLE.BIN/
 *.lnk
 
 # End of https://www.toptal.com/developers/gitignore/api/node,database,windows,linux,macos,dotenv,git,storybookjs,nextjs,react
+*storybook.log
+
+# Vitest browser mode failure screenshots
+__screenshots__/

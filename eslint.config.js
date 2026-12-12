@@ -1,5 +1,6 @@
 import js from '@eslint/js';
 import { defineConfig } from 'eslint/config';
+import storybook from 'eslint-plugin-storybook';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
@@ -12,10 +13,13 @@ export default defineConfig(
       '**/out/**',
       '**/generated/**',
       '**/next-env.d.ts',
+      '**/storybook-static/**',
     ],
   },
   js.configs.recommended,
   tseslint.configs.recommended,
+  // Story rules (CSF conventions, play-function hygiene) for *.stories.* files.
+  storybook.configs['flat/recommended'],
   {
     languageOptions: {
       globals: { ...globals.node, ...globals.browser },
