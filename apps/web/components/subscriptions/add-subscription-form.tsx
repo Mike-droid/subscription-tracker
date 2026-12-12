@@ -1,7 +1,7 @@
 'use client';
 
 import { CYCLE_UNITS } from '@subtracker/billing-core';
-import { useState, type FormEvent } from 'react';
+import { useState, type SubmitEvent } from 'react';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Field, FieldRow, Input, Select } from '@/components/ui/field';
@@ -20,7 +20,7 @@ export function AddSubscriptionForm({ onSubmit, defaultStartDate = '' }: AddSubs
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     setPending(true);
