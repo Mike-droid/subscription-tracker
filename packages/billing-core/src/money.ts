@@ -20,9 +20,19 @@ export function monthlyEquivalent(amountMinor: number, cycle: BillingCycle): num
   return Math.round((amountMinor * periodsPerYear) / 12);
 }
 
+/** Decimal places of a currency's minor unit: USD 2, JPY 0, KWD 3. */
+export function currencyMinorDigits(currency: string): number {
+  const formatter = new Intl.NumberFormat('en-US', { style: 'currency', currency });
+  return formatter.resolvedOptions().maximumFractionDigits ?? 2;
+}
+
+/** Converts a major-unit amount (as typed by a user) to integer minor units: 15.99 USD -> 1599. */
+export function toMinorUnits(amount: number, currency: string): number {
+  return Math.round(amount * 10 ** currencyMinorDigits(currency));
+}
+
 /** Formats minor units as a localized currency string, e.g. 1599 USD -> "$15.99". */
 export function formatMoney(amountMinor: number, currency: string, locale = 'en-US'): string {
   const formatter = new Intl.NumberFormat(locale, { style: 'currency', currency });
-  const digits = formatter.resolvedOptions().maximumFractionDigits ?? 2;
-  return formatter.format(amountMinor / 10 ** digits);
+  return formatter.format(amountMinor / 10 ** currencyMinorDigits(currency));
 }

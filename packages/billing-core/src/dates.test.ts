@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { addDays, daysBetween, isIsoDate, parseIsoDate, todayIn } from './dates.js';
-import { formatMoney, monthlyEquivalent } from './money.js';
+import { formatMoney, monthlyEquivalent, toMinorUnits } from './money.js';
 
 describe('parseIsoDate', () => {
   it('accepts real calendar dates', () => {
@@ -36,6 +36,13 @@ describe('money', () => {
     expect(monthlyEquivalent(12000, { unit: 'year', interval: 1 })).toBe(1000);
     expect(monthlyEquivalent(3000, { unit: 'month', interval: 3 })).toBe(1000);
     expect(monthlyEquivalent(700, { unit: 'week', interval: 1 })).toBe(3044);
+  });
+
+  it('converts typed amounts to minor units per currency', () => {
+    expect(toMinorUnits(15.99, 'USD')).toBe(1599);
+    expect(toMinorUnits(0.1 + 0.2, 'USD')).toBe(30);
+    expect(toMinorUnits(1500, 'JPY')).toBe(1500);
+    expect(toMinorUnits(1.234, 'KWD')).toBe(1234);
   });
 
   it('formats minor units per currency', () => {
