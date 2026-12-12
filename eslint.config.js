@@ -21,4 +21,19 @@ export default defineConfig(
       globals: { ...globals.node, ...globals.browser },
     },
   },
+  // Type-aware rules for TypeScript. projectService checks each file against its nearest
+  // tsconfig.json, so new packages need no extra config here.
+  {
+    files: ['**/*.{ts,tsx,mts,cts}'],
+    languageOptions: {
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+    rules: {
+      // Catch @deprecated APIs (e.g. React's FormEvent) in lint and CI, not just in the editor.
+      '@typescript-eslint/no-deprecated': 'error',
+    },
+  },
 );
